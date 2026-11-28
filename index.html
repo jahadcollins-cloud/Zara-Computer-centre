@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zara Computer Center</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{
+background-image:url('Cove and John.jpg');
+background-size:cover;background-attachment:fixed;background-position:center;
+}
+body::before{content:"";position:fixed;inset:0;background:rgba(255,255,255,0.92);z-index:-1}
+header{background:#0f172a;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-weight:900;font-size:22px}.logo span{color:#60a5fa}
+nav a{margin:0 10px;text-decoration:none;color:#fff;font-weight:700;cursor:pointer}
+.btn{background:#2563eb;color:#fff;padding:12px 22px;border:none;border-radius:999px;cursor:pointer;font-weight:800}
+.btn-light{background:#fff;color:#111;border:1px solid #ddd}
+.btn-green{background:#16a34a;color:#fff;padding:8px 14px;border:none;border-radius:999px;cursor:pointer;font-weight:700}
+.btn-orange{background:#ea580c;color:#fff;padding:8px 14px;border:none;border-radius:999px;cursor:pointer;font-weight:700}
+.hero{display:flex;gap:30px;align-items:center;padding:40px 5%}
+.hero h1{font-size:52px;line-height:1}.hero h1 span{color:#2563eb}
+.pill{background:#fff;padding:6px 12px;border-radius:999px;font-weight:700;font-size:13px;border:1px solid #ddd}
+.hero img{width:500px;max-width:100%;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.2);border:4px solid #fff}
+.hero-stats{display:flex;gap:30px;margin-top:22px}.hero-stats b{font-size:24px;display:block}.hero-stats span{color:#555;font-size:13px}
+.section{padding:40px 5%;text-align:center}
+.section h2{font-size:34px}.sub{color:#666;max-width:650px;margin:8px auto 20px}
+.campus-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1100px;margin:0 auto;text-align:left}
+.campus-card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.1);cursor:pointer}
+.campus-card img{width:100%;height:180px;object-fit:cover}
+.campus-card div{padding:16px}.campus-card h3{font-size:20px}.campus-card p{color:#666;font-size:13px}
+/* SECOND PAGE */
+.page{background:#fff;max-width:1100px;margin:20px auto;padding:26px;border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.1);text-align:left}
+.page img{width:100%;height:280px;object-fit:cover;border-radius:12px}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+.stats3 div{background:#eef2ff;padding:16px;border-radius:12px;text-align:center}.stats3 b{font-size:26px;display:block}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{padding:10px;border-bottom:1px solid #eee;text-align:left;font-size:14px}th{background:#f8fafc}
+input{padding:8px;border:1px solid #ddd;border-radius:8px;width:100%}
+.edit-box{background:#fffbeb;border:1px solid #fde68a;padding:14px;border-radius:12px;margin-top:12px;display:none}
+label{font-size:12px;font-weight:800;color:#555}
+footer{background:#0f172a;color:#fff;padding:30px 5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+footer a{color:#cbd5e1;text-decoration:none;display:block}
+@media(max-width:850px){.hero{flex-direction:column}.hero h1{font-size:36px}.campus-grid{grid-template-columns:1fr 1fr}.stats3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 : HOME -->
+<div id="homePage">
+<header><div class="logo">⭐ ZARA <span>COMPUTER CENTER</span></div><nav><a onclick="showHome()">Home</a><a onclick="showHome()">Campuses</a><a>About</a></nav><button class="btn" onclick="showHome()">Explore Campuses →</button></header>
+
+<section class="hero">
+<div><span class="pill">📍 Guyana • 4 Campuses • Enroll Today</span><h1>Learn. Build.<br><span>Succeed.</span></h1><p style="margin-top:10px">At Zara Computer Center, we teach real computer skills for school, work and business — from beginner to advanced, in a friendly classroom.</p><br><button class="btn" onclick="showHome()">View Campuses →</button> <button class="btn btn-light" onclick="alert('Call / WhatsApp Zara to register!')">📞 Register Now</button><div class="hero-stats"><div><b>4</b><span>Campuses</span></div><div><b>11</b><span>Instructors</span></div><div><b>540+</b><span>Students</span></div></div></div>
+<!-- ZARA CLASSROOM IMAGE - FIXED -->
+<img src="Blairmont.jpg" alt="Zara Classroom">
+</section>
+
+<section class="section"><h2>Choose Your Campus</h2><p class="sub">Click a campus to go to its own page — see instructors and students.</p>
+<div class="campus-grid" id="campusGrid"></div>
+</section>
+<footer><div><b>⭐ ZARA COMPUTER CENTER</b><br>Learn. Build. Succeed.</div><div><b>Campuses</b><a>Blairmont</a><a>New Amsterdam</a><a>Fort Wellington</a><a>Adventure</a></div><div><b>Contact</b><a>WhatsApp</a><a>Facebook</a><a>Email</a></div></footer>
+</div>
+
+<!-- PAGE 2 : CAMPUS DETAIL -->
+<div id="campusPage" style="display:none">
+<header><div class="logo">⭐ ZARA <span>COMPUTER CENTER</span></div><nav><a onclick="showHome()">← Back to Home</a><a onclick="showHome()">All Campuses</a></nav><button class="btn" onclick="showHome()">← Back</button></header>
+<div class="page">
+<img id="campusImg" src="">
+<h2 id="campusName" style="margin-top:14px"></h2><p id="campusLoc" style="color:#666"></p>
+<div class="stats3"><div><b id="statInst"></b><span>Instructors</span></div><div><b id="statClass"></b><span>Classes</span></div><div><b id="statStud"></b><span>Students</span></div></div>
+
+<h3>👩‍🏫 Instructors in this Campus</h3>
+<table><tr><th>Name</th><th>Subject</th><th>Phone</th><th>Action</th></tr><tbody id="instructorTable"></tbody></table>
+
+<h3 style="margin-top:24px">🎓 Students in this Campus</h3>
+<table><tr><th>Name</th><th>Age</th><th>Phone</th><th>Address</th><th>Marital Status</th><th>Action</th></tr><tbody id="studentTable"></tbody></table>
+
+<!-- EDIT FORM -->
+<div class="edit-box" id="editBox">
+<h3>✏️ Edit Record</h3><br>
+<label>Name</label><input id="eName">
+<label>Age / Subject (for instructor put subject)</label><input id="eAge">
+<label>Phone</label><input id="ePhone">
+<label>Address</label><input id="eAddress">
+<label>Marital Status</label><input id="eStatus" placeholder="Single / Married">
+<br><br><button class="btn-green" onclick="saveEdit()">✅ Save Changes</button> <button class="btn-orange" onclick="document.getElementById('editBox').style.display='none'">Cancel</button>
+</div>
+
+<br><button class="btn" onclick="showHome()">← Back to All Campuses</button>
+</div>
+</div>
+
+<script>
+let campuses = JSON.parse(localStorage.getItem('zaraData')) || {
+"blairmont":{name:"Blairmont Campus",loc:"Blairmont, East Berbice",img:"Blairmont.jpg",classes:8,instructors:[{name:"Ms. Johnson",subject:"Microsoft Word",phone:"+592 600-1111"},{name:"Mr. Persaud",subject:"Excel / Repair",phone:"+592 600-2222"}],students:[{name:"Alicia Grant",age:19,phone:"592 601-1001",address:"Blairmont",status:"Single"},{name:"Kevin Singh",age:22,phone:"592 601-1002",address:"Blairmont",status:"Single"},{name:"Maria Henry",age:28,phone:"592 601-1003",address:"Blairmont",status:"Married"},{name:"David Ram",age:20,phone:"592 601-1004",address:"Blairmont",status:"Single"}]},
+"newamsterdam":{name:"New Amsterdam Campus",loc:"New Amsterdam, Berbice • Main Campus",img:"New Amsterdam.jpg",classes:12,instructors:[{name:"Ms. Collins",subject:"Word / Excel",phone:"+592 600-3333"},{name:"Mr. Fraser",subject:"Graphic Design",phone:"+592 600-4444"},{name:"Mr. Henry",subject:"Web Design",phone:"+592 600-5555"}],students:[{name:"Sarah James",age:21,phone:"592 602-2001",address:"New Amsterdam",status:"Single"},{name:"John Daniels",age:24,phone:"592 602-2002",address:"New Amsterdam",status:"Single"},{name:"Priya Persaud",age:30,phone:"592 602-2003",address:"New Amsterdam",status:"Married"},{name:"Michael Fraser",age:18,phone:"592 602-2004",address:"New Amsterdam",status:"Single"},{name:"Tanya Williams",age:26,phone:"592 602-2005",address:"New Amsterdam",status:"Married"}]},
+"fortwellington":{name:"Fort Wellington Campus",loc:"Fort Wellington, West Berbice",img:"Cove and John.jpg",classes:7,instructors:[{name:"Mr. Smith",subject:"Computer Basics",phone:"+592 600-6666"},{name:"Ms. Alleyne",subject:"Word / Excel",phone:"+592 600-7777"}],students:[{name:"Nadia Ally",age:20,phone:"592 603-3001",address:"Fort Wellington",status:"Single"},{name:"Ryan Grant",age:23,phone:"592 603-3002",address:"Fort Wellington",status:"Single"},{name:"Lisa Thomas",age:29,phone:"592 603-3003",address:"Fort Wellington",status:"Married"}]},
+"adventure":{name:"Adventure Campus",loc:"Adventure, Essequibo Coast",img:"Adventure.jpg",classes:6,instructors:[{name:"Ms. Thomas",subject:"Computer Basics",phone:"+592 600-8888"},{name:"Mr. Edwards",subject:"Word / Excel",phone:"+592 600-9999"}],students:[{name:"Keshawn Edwards",age:19,phone:"592 604-4001",address:"Adventure",status:"Single"},{name:"Amanda Singh",age:22,phone:"592 604-4002",address:"Adventure",status:"Single"},{name:"Joshua Henry",age:25,phone:"592 604-4003",address:"Adventure",status:"Married"}]}
+}
+};
+
+let currentCampus = null, editType=null, editIndex=null;
+
+function saveData(){localStorage.setItem('zaraData',JSON.stringify(campuses))}
+
+function renderHome(){
+let grid=document.getElementById('campusGrid');grid.innerHTML="";
+for(let key in campuses){let c=campuses[key];grid.innerHTML+=`<div class="campus-card" onclick="openCampus('${key}')"><img src="${c.img}"><div><h3>${c.name}</h3><p>${c.loc}</p><p><b>${c.instructors.length} Instructors</b> • ${c.classes} Classes • ${c.students.length} Students shown</p><br><button class="btn">Open Campus →</button></div></div>`}
+}
+function showHome(){document.getElementById('homePage').style.display='block';document.getElementById('campusPage').style.display='none';window.scrollTo(0,0)}
+function openCampus(key){
+currentCampus=key;let c=campuses[key];
+document.getElementById('homePage').style.display='none';document.getElementById('campusPage').style.display='block';
+document.getElementById('campusImg').src=c.img;document.getElementById('campusName').innerText=c.name;document.getElementById('campusLoc').innerText=c.loc;
+document.getElementById('statInst').innerText=c.instructors.length;document.getElementById('statClass').innerText=c.classes;document.getElementById('statStud').innerText=c.students.length;
+let it=document.getElementById('instructorTable');it.innerHTML=c.instructors.map((ins,i)=>`<tr><td><b>${ins.name}</b></td><td>${ins.subject}</td><td>${ins.phone}</td><td><button class="btn-orange" onclick="startEdit('instructor',${i})">✏️ Edit</button></td></tr>`).join('');
+let st=document.getElementById('studentTable');st.innerHTML=c.students.map((s,i)=>`<tr><td><b>${s.name}</b></td><td>${s.age}</td><td>${s.phone}</td><td>${s.address}</td><td>${s.status}</td><td><button class="btn-orange" onclick="startEdit('student',${i})">✏️ Edit</button></td></tr>`).join('');
+document.getElementById('editBox').style.display='none';window.scrollTo(0,0);
+}
+function startEdit(type,index){
+editType=type;editIndex=index;let c=campuses[currentCampus];
+document.getElementById('editBox').style.display='block';
+if(type==='instructor'){let ins=c.instructors[index];document.getElementById('eName').value=ins.name;document.getElementById('eAge').value=ins.subject;document.getElementById('ePhone').value=ins.phone;document.getElementById('eAddress').value=c.loc;document.getElementById('eStatus').value="—";}
+else{let s=c.students[index];document.getElementById('eName').value=s.name;document.getElementById('eAge').value=s.age;document.getElementById('ePhone').value=s.phone;document.getElementById('eAddress').value=s.address;document.getElementById('eStatus').value=s.status;}
+document.getElementById('editBox').scrollIntoView({behavior:'smooth'});
+}
+function saveEdit(){
+let c=campuses[currentCampus];
+if(editType==='instructor'){c.instructors[editIndex]={name:document.getElementById('eName').value,subject:document.getElementById('eAge').value,phone:document.getElementById('ePhone').value}}
+else{c.students[editIndex]={name:document.getElementById('eName').value,age:document.getElementById('eAge').value,phone:document.getElementById('ePhone').value,address:document.getElementById('eAddress').value,status:document.getElementById('eStatus').value}}
+saveData();openCampus(currentCampus);alert('Saved! ✅');
+}
+renderHome();
+</script>
+</body>
+</html>

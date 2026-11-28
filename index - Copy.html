@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zara Computer Center</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:#f6f7fb;color:#111827;line-height:1.6}
+header{background:#fff;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;box-shadow:0 2px 10px rgba(0,0,0,.08);z-index:10;flex-wrap:wrap;gap:10px}
+.logo{font-weight:900;font-size:22px}.logo span{color:#2563eb}
+nav a{margin:0 10px;text-decoration:none;color:#111827;font-weight:700;cursor:pointer}
+.btn{background:#2563eb;color:#fff;padding:12px 22px;border:none;border-radius:999px;cursor:pointer;font-weight:800}
+.btn:hover{background:#1d4ed8}.btn-light{background:#fff;color:#111;border:1px solid #ddd}
+.btn-orange{background:#ea580c;color:#fff;padding:8px 14px;border:none;border-radius:999px;cursor:pointer;font-weight:700}
+.btn-green{background:#16a34a;color:#fff;padding:10px 18px;border:none;border-radius:999px;cursor:pointer;font-weight:700}
+.hero{display:flex;gap:30px;align-items:center;padding:50px 5%;background:#eef2ff}
+.hero h1{font-size:54px;line-height:1}.hero h1 span{color:#2563eb}
+.pill{background:#fff;padding:6px 12px;border-radius:999px;font-weight:700;font-size:13px;border:1px solid #ddd}
+.hero img{width:480px;max-width:100%;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.hero-stats{display:flex;gap:30px;margin-top:26px}
+.hero-stats b{font-size:24px;display:block}.hero-stats span{color:#666;font-size:13px}
+.section{padding:50px 5%;text-align:center}.section.gray{background:#eef2ff}
+.small-title{color:#2563eb;font-weight:900;letter-spacing:1px;font-size:13px}
+.section h2{font-size:34px;margin:6px 0 8px}.sub{color:#666;max-width:600px;margin:0 auto 20px}
+.campus-buttons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.campus-btn{padding:13px 20px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-weight:800;font-size:15px}
+.campus-btn.active{background:#2563eb;color:#fff;border-color:#2563eb}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:left}
+.card{background:#fff;padding:22px;border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.card .icon{font-size:34px}
+.cta{background:#111827;color:#fff;padding:40px;border-radius:18px;text-align:center}
+footer{background:#0f172a;color:#fff;padding:30px 5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+footer a{color:#cbd5e1;text-decoration:none;display:block;margin:4px 0}
+/* SECOND PAGE - ONLY THIS IS NEW */
+.page{background:#fff;max-width:1050px;margin:20px auto;padding:24px;border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.08);text-align:left}
+.page img{width:100%;height:300px;object-fit:cover;border-radius:12px}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+.stats3 div{background:#eef2ff;padding:16px;border-radius:12px;text-align:center}
+.stats3 b{font-size:26px;display:block}.stats3 span{font-size:13px;color:#555}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{padding:12px;border-bottom:1px solid #eee;text-align:left}
+th{background:#f8fafc}
+input{padding:9px;border:1px solid #ddd;border-radius:8px;width:100%}
+.edit-box{background:#fffbeb;border:1px solid #fde68a;padding:14px;border-radius:12px;margin-top:12px;display:none}
+label{font-size:12px;font-weight:800;color:#555}
+@media(max-width:800px){.hero{flex-direction:column}.hero h1{font-size:38px}.grid3,.stats3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ============ FIRST PAGE - EXACTLY LIKE BEFORE ============ -->
+<div id="homePage">
+<header>
+  <div class="logo">⭐ ZARA <span>COMPUTER CENTER</span></div>
+  <nav><a onclick="showHome()">Home</a><a onclick="showHome()">Campuses</a><a>About Us</a><a>Contact</a></nav>
+  <button class="btn" onclick="showHome()">Explore Campuses →</button>
+</header>
+
+<section class="hero" id="home">
+  <div>
+    <span class="pill">📍 Guyana • 4 Campuses • Enroll Today</span>
+    <h1>Learn. Build.<br><span>Succeed.</span></h1>
+    <p>At Zara Computer Center, we teach real computer skills for school, work and business — from beginner to advanced, in a friendly classroom.</p>
+    <div class="hero-btns">
+      <button class="btn" onclick="showHome()">View Campuses →</button>
+      <button class="btn btn-light" onclick="alert('Call / WhatsApp Zara to register!')">📞 Register Now</button>
+    </div>
+    <div class="hero-stats">
+      <div><b>4</b><span>Campuses</span></div>
+      <div><b>23</b><span>Instructors</span></div>
+      <div><b>33</b><span>Classes</span></div>
+      <div><b>540+</b><span>Students</span></div>
+    </div>
+  </div>
+  <img src="Blairmont.jpg" alt="Zara Classroom">
+</section>
+
+<section class="section" id="campuses">
+  <span class="small-title">OUR CAMPUSES</span>
+  <h2>Choose Your Campus</h2>
+  <p class="sub">Click a campus to go to its own page to see instructors, classes and students.</p>
+
+  <!-- THESE BUTTONS STAY - THEY ARE NOT REMOVED -->
+  <div class="campus-buttons">
+    <button class="campus-btn" onclick="openCampus('blairmont',this)">🏫 Blairmont</button>
+    <button class="campus-btn" onclick="openCampus('new-amsterdam',this)">🏫 New Amsterdam</button>
+    <button class="campus-btn" onclick="openCampus('fort-wellington',this)">🏫 Fort Wellington</button>
+    <button class="campus-btn" onclick="openCampus('adventure',this)">🏫 Adventure</button>
+  </div>
+  <p style="color:#888">👆 Click any button above - it will open the 2nd page for that campus.</p>
+</section>
+
+<section class="section gray" id="about">
+  <h2>Why Choose Zara?</h2>
+  <div class="grid3">
+    <div class="card"><div class="icon">💻</div><h3>Hands-On Learning</h3><p>Every student gets a computer. You learn by doing, not just watching.</p></div>
+    <div class="card"><div class="icon">👩‍🏫</div><h3>Experienced Instructors</h3><p>Friendly teachers who explain step-by-step, from beginner to advanced.</p></div>
+    <div class="card"><div class="icon">📜</div><h3>Certificate After Course</h3><p>Finish your course and get a certificate you can use for jobs and school.</p></div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="cta"><h2>Ready to Join Zara?</h2><p>Visit your nearest campus or message us to register today.</p><br>
+  <button class="btn" onclick="showHome()">📍 Find Your Campus</button>
+  <button class="btn btn-light" onclick="alert('WhatsApp: +592 XXX-XXXX')">💬 Message Us</button></div>
+</section>
+
+<footer>
+  <div><b>⭐ ZARA COMPUTER CENTER</b><br>Learn. Build. Succeed.</div>
+  <div><b>Campuses</b><a>Blairmont</a><a>New Amsterdam</a><a>Fort Wellington</a><a>Adventure</a></div>
+  <div><b>Contact</b><a>WhatsApp</a><a>Facebook</a><a>Email</a></div>
+</footer>
+</div>
+
+<!-- ============ SECOND PAGE - OPENS WHEN YOU CLICK A BUTTON ============ -->
+<div id="campusPage" style="display:none">
+<header>
+  <div class="logo">⭐ ZARA <span>COMPUTER CENTER</span></div>
+  <nav><a onclick="showHome()">← Back to Home</a><a onclick="showHome()">All Campuses</a></nav>
+  <button class="btn" onclick="showHome()">← Back</button>
+</header>
+
+<div class="page">
+  <img id="campusImg" src="">
+  <h2 id="campusName" style="font-size:30px;margin-top:14px"></h2>
+  <p id="campusLoc" style="color:#666"></p>
+  <div class="stats3">
+    <div><b id="statInst"></b><span>Instructors</span></div>
+    <div><b id="statClass"></b><span>Classes Running</span></div>
+    <div><b id="statStud"></b><span>Total Students</span></div>
+  </div>
+
+  <h3>👩‍🏫 Instructors in this Campus</h3>
+  <table><tr><th>Name</th><th>Subject</th><th>Phone</th><th>Action</th></tr><tbody id="instructorTable"></tbody></table>
+
+  <h3 style="margin-top:24px">🎓 Students in this Campus</h3>
+  <table><tr><th>Name</th><th>Age</th><th>Phone</th><th>Address</th><th>Marital Status</th><th>Action</th></tr><tbody id="studentTable"></tbody></table>
+
+  <div class="edit-box" id="editBox">
+    <h3>✏️ Edit Record</h3><br>
+    <label>Name</label><input id="eName">
+    <label>Age / Subject</label><input id="eAge">
+    <label>Phone</label><input id="ePhone">
+    <label>Address</label><input id="eAddress">
+    <label>Marital Status</label><input id="eStatus" placeholder="Single / Married">
+    <br><br><button class="btn-green" onclick="saveEdit()">✅ Save Changes</button>
+    <button class="btn-orange" onclick="document.getElementById('editBox').style.display='none'">Cancel</button>
+  </div>
+  <br><button class="btn" onclick="showHome()">← Back to All Campuses - Buttons Are Still There</button>
+</div>
+</div>
+
+<script>
+let campuses = JSON.parse(localStorage.getItem('zaraData')) || {
+"blairmont":{name:"Blairmont Campus",loc:"Blairmont, East Berbice",img:"Blairmont.jpg",classes:8,instructors:[{name:"Ms. Johnson",subject:"Microsoft Word",phone:"+592 600-1111"},{name:"Mr. Persaud",subject:"Excel / Repair",phone:"+592 600-2222"}],students:[{name:"Alicia Grant",age:19,phone:"592 601-1001",address:"Blairmont",status:"Single"},{name:"Kevin Singh",age:22,phone:"592 601-1002",address:"Blairmont",status:"Single"},{name:"Maria Henry",age:28,phone:"592 601-1003",address:"Blairmont",status:"Married"}]},
+"new-amsterdam":{name:"New Amsterdam Campus",loc:"New Amsterdam, Berbice • Main Campus",img:"New Amsterdam.jpg",classes:12,instructors:[{name:"Ms. Collins",subject:"Word / Excel",phone:"+592 600-3333"},{name:"Mr. Fraser",subject:"Graphic Design",phone:"+592 600-4444"},{name:"Mr. Henry",subject:"Web Design",phone:"+592 600-5555"}],students:[{name:"Sarah James",age:21,phone:"592 602-2001",address:"New Amsterdam",status:"Single"},{name:"John Daniels",age:24,phone:"592 602-2002",address:"New Amsterdam",status:"Single"},{name:"Priya Persaud",age:30,phone:"592 602-2003",address:"New Amsterdam",status:"Married"}]},
+"fort-wellington":{name:"Fort Wellington Campus",loc:"Fort Wellington, West Berbice",img:"Cove and John.jpg",classes:7,instructors:[{name:"Mr. Smith",subject:"Computer Basics",phone:"+592 600-6666"},{name:"Ms. Alleyne",subject:"Word / Excel",phone:"+592 600-7777"}],students:[{name:"Nadia Ally",age:20,phone:"592 603-3001",address:"Fort Wellington",status:"Single"},{name:"Ryan Grant",age:23,phone:"592 603-3002",address:"Fort Wellington",status:"Single"}]},
+"adventure":{name:"Adventure Campus",loc:"Adventure, Essequibo Coast",img:"Adventure.jpg",classes:6,instructors:[{name:"Ms. Thomas",subject:"Computer Basics",phone:"+592 600-8888"},{name:"Mr. Edwards",subject:"Word / Excel",phone:"+592 600-9999"}],students:[{name:"Keshawn Edwards",age:19,phone:"592 604-4001",address:"Adventure",status:"Single"},{name:"Amanda Singh",age:22,phone:"592 604-4002",address:"Adventure",status:"Single"}]}
+}
+};
+let currentCampus=null, editType=null, editIndex=null;
+function saveData(){localStorage.setItem('zaraData',JSON.stringify(campuses))}
+function showHome(){document.getElementById('homePage').style.display='block';document.getElementById('campusPage').style.display='none';window.scrollTo(0,0)}
+function openCampus(key,btn){
+document.querySelectorAll('.campus-btn').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active');
+currentCampus=key;let c=campuses[key];
+document.getElementById('homePage').style.display='none';document.getElementById('campusPage').style.display='block';
+document.getElementById('campusImg').src=c.img;document.getElementById('campusName').innerText=c.name;document.getElementById('campusLoc').innerText=c.loc;
+document.getElementById('statInst').innerText=c.instructors.length;document.getElementById('statClass').innerText=c.classes;document.getElementById('statStud').innerText=c.students.length;
+document.getElementById('instructorTable').innerHTML=c.instructors.map((ins,i)=>`<tr><td><b>${ins.name}</b></td><td>${ins.subject}</td><td>${ins.phone}</td><td><button class="btn-orange" onclick="startEdit('instructor',${i})">✏️ Edit</button></td></tr>`).join('');
+document.getElementById('studentTable').innerHTML=c.students.map((s,i)=>`<tr><td><b>${s.name}</b></td><td>${s.age}</td><td>${s.phone}</td><td>${s.address}</td><td>${s.status}</td><td><button class="btn-orange" onclick="startEdit('student',${i})">✏️ Edit</button></td></tr>`).join('');
+document.getElementById('editBox').style.display='none';window.scrollTo(0,0);
+}
+function startEdit(type,index){editType=type;editIndex=index;let c=campuses[currentCampus];document.getElementById('editBox').style.display='block';
+if(type==='instructor'){let ins=c.instructors[index];document.getElementById('eName').value=ins.name;document.getElementById('eAge').value=ins.subject;document.getElementById('ePhone').value=ins.phone;document.getElementById('eAddress').value=c.loc;document.getElementById('eStatus').value="—";}
+else{let s=c.students[index];document.getElementById('eName').value=s.name;document.getElementById('eAge').value=s.age;document.getElementById('ePhone').value=s.phone;document.getElementById('eAddress').value=s.address;document.getElementById('eStatus').value=s.status;}
+document.getElementById('editBox').scrollIntoView({behavior:'smooth'});}
+function saveEdit(){let c=campuses[currentCampus];
+if(editType==='instructor'){c.instructors[editIndex]={name:document.getElementById('eName').value,subject:document.getElementById('eAge').value,phone:document.getElementById('ePhone').value}}
+else{c.students[editIndex]={name:document.getElementById('eName').value,age:document.getElementById('eAge').value,phone:document.getElementById('ePhone').value,address:document.getElementById('eAddress').value,status:document.getElementById('eStatus').value}}
+saveData();openCampus(currentCampus);alert('Saved! ✅');}
+</script>
+</body>
+</html>

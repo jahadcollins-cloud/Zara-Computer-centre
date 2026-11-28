@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zara Computer Center</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f6f7fb;color:#111827;line-height:1.6}
+header{background:#fff;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;box-shadow:0 2px 10px rgba(0,0,0,.08);flex-wrap:wrap;gap:10px}
+.logo{font-weight:900;font-size:22px}.logo span{color:#2563eb}
+nav a{margin:0 10px;text-decoration:none;color:#111827;font-weight:700}
+.btn{background:#2563eb;color:#fff;padding:12px 22px;border:none;border-radius:999px;cursor:pointer;font-weight:800}
+.btn-light{background:#fff;color:#111;border:1px solid #ddd}
+.hero{display:flex;gap:30px;align-items:center;padding:50px 5%;background:#eef2ff}
+.hero h1{font-size:54px;line-height:1}.hero h1 span{color:#2563eb}
+.pill{background:#fff;padding:6px 12px;border-radius:999px;font-weight:700;font-size:13px;border:1px solid #ddd}
+.hero img{width:480px;max-width:100%;border-radius:18px}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.hero-stats{display:flex;gap:30px;margin-top:26px}
+.hero-stats b{font-size:24px;display:block}.hero-stats span{color:#666;font-size:13px}
+.section{padding:50px 5%;text-align:center}.section.gray{background:#eef2ff}
+.small-title{color:#2563eb;font-weight:900;font-size:13px}
+.section h2{font-size:34px;margin:6px 0 8px}.sub{color:#666;max-width:600px;margin:0 auto 20px}
+.campus-buttons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.campus-btn{padding:13px 20px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-weight:800;font-size:15px}
+.campus-btn.active{background:#2563eb;color:#fff;border-color:#2563eb}
+.campus-detail{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.08);text-align:left;max-width:1050px;margin:0 auto}
+.campus-detail img{width:100%;height:300px;object-fit:cover}
+.campus-inner{padding:24px}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+.stats3 div{background:#eef2ff;padding:16px;border-radius:12px;text-align:center}
+.stats3 b{font-size:26px;display:block}.stats3 span{font-size:13px;color:#555}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{padding:12px;border-bottom:1px solid #eee;text-align:left}th{background:#f8fafc}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:left}
+.card{background:#fff;padding:22px;border-radius:16px}
+.card .icon{font-size:34px}
+.cta{background:#111827;color:#fff;padding:40px;border-radius:18px}
+footer{background:#0f172a;color:#fff;padding:30px 5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+footer a{color:#cbd5e1;text-decoration:none;display:block;margin:4px 0}
+@media(max-width:800px){.hero{flex-direction:column}.hero h1{font-size:38px}.grid3,.stats3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo">⭐ ZARA <span>COMPUTER CENTER</span></div><nav><a href="#home">Home</a><a href="#campuses">Campuses</a><a href="#about">About Us</a><a href="#contact">Contact</a></nav><button class="btn" onclick="scrollToId('campuses')">Explore Campuses →</button></header>
+<section class="hero" id="home"><div><span class="pill">📍 Guyana • 4 Campuses • Enroll Today</span><h1>Learn. Build.<br><span>Succeed.</span></h1><p>At Zara Computer Center, we teach real computer skills for school, work and business — from beginner to advanced, in a friendly classroom.</p><div class="hero-btns"><button class="btn" onclick="scrollToId('campuses')">View Campuses →</button><button class="btn btn-light" onclick="alert('Call / WhatsApp Zara to register!')">📞 Register Now</button></div><div class="hero-stats"><div><b>4</b><span>Campuses</span></div><div><b>23</b><span>Instructors</span></div><div><b>33</b><span>Classes</span></div><div><b>540+</b><span>Students</span></div></div></div><img src="hero.jpg" alt="Zara Classroom"></section>
+<section class="section" id="campuses"><span class="small-title">OUR CAMPUSES</span><h2>Choose Your Campus</h2><p class="sub">Click a campus to see instructors, classes and students in each class.</p><div class="campus-buttons"><button class="campus-btn active" onclick="showCampus('blamont',this)">🏫 Blamont</button><button class="campus-btn" onclick="showCampus('new-amsterdam',this)">🏫 New Amsterdam</button><button class="campus-btn" onclick="showCampus('fort-wellington',this)">🏫 Fort Wellington</button><button class="campus-btn" onclick="showCampus('adventure',this)">🏫 Adventure</button></div><div id="campusDetail" class="campus-detail"></div></section>
+<section class="section gray" id="about"><h2>Why Choose Zara?</h2><div class="grid3"><div class="card"><div class="icon">💻</div><h3>Hands-On Learning</h3><p>Every student gets a computer. You learn by doing, not just watching.</p></div><div class="card"><div class="icon">👩‍🏫</div><h3>Experienced Instructors</h3><p>Friendly teachers who explain step-by-step.</p></div><div class="card"><div class="icon">📜</div><h3>Certificate After Course</h3><p>Finish your course and get a certificate you can use for jobs and school.</p></div></div></section>
+<section class="section" id="contact"><div class="cta"><h2>Ready to Join Zara?</h2><p>Visit your nearest campus or message us to register today.</p><br><button class="btn" onclick="alert('Visit Blamont, New Amsterdam, Fort Wellington or Adventure campus!')">📍 Find Your Campus</button> <button class="btn btn-light" onclick="alert('WhatsApp: +592 XXX-XXXX')">💬 Message Us</button></div></section>
+<footer><div><b>⭐ ZARA COMPUTER CENTER</b><br>Learn. Build. Succeed.</div><div><b>Campuses</b><a href="#campuses">Blamont</a><a href="#campuses">New Amsterdam</a><a href="#campuses">Fort Wellington</a><a href="#campuses">Adventure</a></div><div><b>Contact</b><a href="#">WhatsApp</a><a href="#">Facebook</a><a href="#">Email</a></div></footer>
+<script>
+function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+const campuses={
+"blamont":{name:"Blamont Campus",location:"Blamont, East Berbice • Open Mon - Sat",image:"blamont.jpg",instructors:6,classes:8,totalStudents:132,list:[{name:"Microsoft Word - Beginner",instructor:"Ms. Johnson",students:18},{name:"Microsoft Excel - Intermediate",instructor:"Mr. Persaud",students:16},{name:"Computer Basics",instructor:"Ms. Williams",students:20},{name:"Internet & Email",instructor:"Mr. Singh",students:14},{name:"PowerPoint",instructor:"Ms. Johnson",students:15},{name:"Graphic Design Basics",instructor:"Ms. Ramotar",students:17},{name:"Computer Repair",instructor:"Mr. Persaud",students:16},{name:"Kids Computer Class",instructor:"Ms. Williams",students:16}]},
+"new-amsterdam":{name:"New Amsterdam Campus",location:"New Amsterdam, Berbice • Main Campus",image:"new-amsterdam.jpg",instructors:8,classes:12,totalStudents:210,list:[{name:"Microsoft Word - Beginner",instructor:"Ms. Collins",students:20},{name:"Microsoft Word - Advanced",instructor:"Mr. Fraser",students:18},{name:"Excel & Data Entry",instructor:"Ms. Collins",students:19},{name:"Computer Basics",instructor:"Mr. Henry",students:22},{name:"PowerPoint & Canva",instructor:"Ms. James",students:17},{name:"Graphic Design",instructor:"Mr. Fraser",students:16},{name:"Web Design - HTML/CSS",instructor:"Mr. Henry",students:15},{name:"Social Media Marketing",instructor:"Ms. James",students:18},{name:"Accounting with QuickBooks",instructor:"Ms. Daniels",students:14},{name:"Computer Repair",instructor:"Mr. Henry",students:17},{name:"Kids Coding",instructor:"Ms. Daniels",students:16},{name:"CXC IT Prep",instructor:"Ms. Collins",students:18}]},
+"fort-wellington":{name:"Fort Wellington Campus",location:"Fort Wellington, West Berbice",image:"hero.jpg",instructors:5,classes:7,totalStudents:108,list:[{name:"Computer Basics",instructor:"Mr. Smith",students:18},{name:"Microsoft Word",instructor:"Ms. Alleyne",students:16},{name:"Microsoft Excel",instructor:"Mr. Smith",students:15},{name:"Internet & Email",instructor:"Ms. Alleyne",students:14},{name:"PowerPoint",instructor:"Ms. Grant",students:15},{name:"Kids Computer Class",instructor:"Ms. Grant",students:16},{name:"Graphic Design Basics",instructor:"Mr. Smith",students:14}]},
+"adventure":{name:"Adventure Campus",location:"Adventure, Essequibo Coast",image:"adventure.jpg",instructors:4,classes:6,totalStudents:90,list:[{name:"Computer Basics",instructor:"Ms. Thomas",students:18},{name:"Microsoft Word",instructor:"Mr. Edwards",students:16},{name:"Microsoft Excel",instructor:"Ms. Thomas",students:14},{name:"Internet & Email",instructor:"Mr. Edwards",students:13},{name:"PowerPoint",instructor:"Ms. Thomas",students:15},{name:"Kids Computer Class",instructor:"Mr. Edwards",students:14}]}
+};
+function showCampus(key,btn){document.querySelectorAll('.campus-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const c=campuses[key];let rows=c.list.map(x=>`<tr><td><b>${x.name}</b></td><td>${x.instructor}</td><td>${x.students} students</td></tr>`).join('');document.getElementById('campusDetail').innerHTML=`<img src="${c.image}"><div class="campus-inner"><h3 style="font-size:26px">${c.name}</h3><p style="color:#666">${c.location}</p><div class="stats3"><div><b>${c.instructors}</b><span>Instructors</span></div><div><b>${c.classes}</b><span>Classes Running</span></div><div><b>${c.totalStudents}</b><span>Total Students</span></div></div><h4>Classes in this Campus</h4><table><tr><th>Class Name</th><th>Instructor</th><th>Students</th></tr>${rows}</table><br><button class="btn" onclick="alert('You selected ${c.name}. Call to register!')">Register at ${c.name} →</button></div>`}
+window.onload=()=>{showCampus('blamont',document.querySelector('.campus-btn'))};
+</script>
+</body>
+</html>
